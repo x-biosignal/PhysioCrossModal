@@ -3,7 +3,9 @@
 Computes the weighted Phase Lag Index between two signals. wPLI weights
 each phase-difference sample by the magnitude of the imaginary component
 of the cross-spectrum, reducing the influence of noise sources that
-produce phase differences near 0 or pi.
+produce phase differences near 0 or pi. When one input is a real scalar
+multiple of the other to machine precision, the imaginary cross-spectrum
+is zero and the index is reported as zero.
 
 ## Usage
 

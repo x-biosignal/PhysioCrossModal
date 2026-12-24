@@ -1,11 +1,7 @@
-# Cached coupling results on a MultiPhysioExperiment
+# Cached coupling results for a container
 
-Get or set the list of cached coupling-analysis results stored on a
-[`MultiPhysioExperiment`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md).
-The cache is populated by
-[`couplingAnalysisCached()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysisCached.md),
-which keys entries by a digest of the analysis arguments so repeated
-identical requests are not recomputed.
+Returns the coupling results computed for `x` in this session by
+[`couplingAnalysisCached`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysisCached.md).
 
 ## Usage
 
@@ -25,16 +21,24 @@ couplingResults(x) <- value
 
 - x:
 
-  A `MultiPhysioExperiment` object.
+  A `MultiPhysioExperiment`.
 
 - value:
 
-  A named list of cached results.
+  A named list of results to cache for `x`, or `NULL` /
+  [`list()`](https://rdrr.io/r/base/list.html) to clear them.
 
 ## Value
 
-`couplingResults()` returns the cache list; the replacement form returns
-the updated object.
+A named list of cached results (empty when nothing is cached).
+
+## Details
+
+The cache is keyed on the signal values, the clock, the assay, the
+channels, the method and its parameters, so a result is only returned
+for inputs it was actually computed from. It is held for the session
+rather than stored inside the container: a cache carried inside a saved
+object outlives any evidence that it still matches its inputs.
 
 ## See also
 

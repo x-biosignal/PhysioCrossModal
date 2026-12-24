@@ -20,15 +20,17 @@ You can install PhysioCrossModal from
 
 ``` r
 
+# the containers build on Bioconductor, so its repositories are needed too
+install.packages("BiocManager", repos = "https://cloud.r-project.org")
 install.packages("PhysioCrossModal",
-  repos = c("https://x-biosignal.r-universe.dev", "https://cloud.r-project.org"))
+  repos = c("https://x-biosignal.r-universe.dev", BiocManager::repositories()))
 ```
 
 Or install the development version from GitHub:
 
 ``` r
 
-# install.packages("remotes")
+# install.packages("remotes", repos = "https://cloud.r-project.org")
 remotes::install_github("x-biosignal/PhysioCrossModal")
 ```
 
@@ -40,15 +42,15 @@ library(PhysioCrossModal)
 
 # Create simulated EEG + EMG data with known corticomuscular coupling
 sim <- make_eeg_emg(
-  n_time = 5000,
-  eeg_rate = 500,
-  emg_rate = 1000,
-  coupling_freq = 20   # beta-band coupling
+  n_sec = 10,
+  sr_eeg = 500,
+  sr_emg = 1000,
+  cmc_freq = 20   # beta-band coupling
 )
 
 # Build a MultiPhysioExperiment from the two modalities
 mpe <- MultiPhysioExperiment(
-  experiments = list(EEG = sim$eeg, EMG = sim$emg)
+  streams = list(EEG = sim$eeg, EMG = sim$emg)
 )
 
 # Inspect the container
@@ -57,22 +59,26 @@ modalities(mpe)      # c("EEG", "EMG")
 nModalities(mpe)     # 2
 samplingRates(mpe)   # named vector of sampling rates
 
-# Align signals to a common time base
-mpe_aligned <- alignSignals(mpe)
-
-# Compute corticomuscular coherence
+# Compute corticomuscular coherence between the two modalities
 coh <- coherence(
-  mpe_aligned,
-  x_modality = "EEG",
-  y_modality = "EMG",
-  method = "multitaper"
+  mpe,
+  modality_x = "EEG",
+  modality_y = "EMG",
+  method = "welch"
 )
 
-# Visualize the coherence spectrum
-plotCoherenceSpectrum(coh, freq_range = c(1, 50))
+# Peak coherence and the frequency at which it occurs
+peak <- which.max(coh$coherence)
+coh$frequencies[peak]
 
 # Test statistical significance with phase-shuffled surrogates
-sig <- surrogateTest(coh, n_surrogates = 200)
+sig <- surrogateTest(
+  mpe,
+  method = "coherence",
+  modality_x = "EEG",
+  modality_y = "EMG",
+  n_surrogates = 200
+)
 sig$p_value
 ```
 
@@ -87,11 +93,11 @@ operate on correctly synchronized signals.
 
 - **Constructor:** `MultiPhysioExperiment(experiments, alignment)`
 - **Accessors:**
-  [`experiments()`](https://x-biosignal.github.io/PhysioCrossModal/reference/experiments.md),
-  [`alignment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignment.md),
-  [`modalities()`](https://x-biosignal.github.io/PhysioCrossModal/reference/modalities.md),
-  [`nModalities()`](https://x-biosignal.github.io/PhysioCrossModal/reference/nModalities.md),
-  [`samplingRates()`](https://x-biosignal.github.io/PhysioCrossModal/reference/samplingRates.md)
+  [`experiments()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`alignment()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`modalities()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`nModalities()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`samplingRates()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html)
 - **Manipulation:**
   [`mergePhysio()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mergePhysio.md)
   – combine two MultiPhysioExperiment objects

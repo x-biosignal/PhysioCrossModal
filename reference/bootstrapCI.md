@@ -121,5 +121,5 @@ y <- 0.8 * sin(2 * pi * 10 * t) + 0.3 * rnorm(length(t))
 result <- bootstrapCI(x, y, sr = sr, method = "coherence",
                       n_boot = 19, nperseg = 128L)
 c(result$ci_lower, result$ci_upper)
-#> [1] 0.9705681 0.9873852
+#> [1] 0.9630444 0.9837372
 ```

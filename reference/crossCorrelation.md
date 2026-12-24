@@ -96,7 +96,9 @@ A named list with components:
 
 The function accepts numeric vectors, PhysioExperiment objects, or a
 MultiPhysioExperiment with named modalities, using
-`.extract_signal_pair()` internally for flexible input handling.
+`.extract_signal_pair()` internally for flexible input handling. For
+measured sample times, the two experiments are interpolated over their
+shared time range. Gaps and clock resets must be handled first.
 
 ## References
 
@@ -118,7 +120,7 @@ set.seed(1)
 x <- rnorm(1000)
 y <- c(rep(0, 10), x[1:990])
 result <- crossCorrelation(x, y, sr = sr)
-result$peak_lag       # should be 10
+result$peak_lag       # -10 because x leads y by 10 samples
 #> [1] -10
 result$peak_lag_seconds
 #> [1] -0.02

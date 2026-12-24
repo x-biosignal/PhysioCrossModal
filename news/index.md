@@ -1,5 +1,178 @@
 # Changelog
 
+## PhysioCrossModal 0.8.5
+
+- [`phaseLagIndex()`](https://x-biosignal.github.io/PhysioCrossModal/reference/phaseLagIndex.md)
+  and
+  [`weightedPLI()`](https://x-biosignal.github.io/PhysioCrossModal/reference/weightedPLI.md)
+  return zero for real scalar multiples, avoiding spurious phase lags
+  from numerical filtering.
+
+- [`mergePhysio()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mergePhysio.md)
+  checks sample timestamps and preserves their common clock. Supplied
+  timestamps must be finite and strictly increasing in each input.
+  Pairwise coupling uses measured times also when two experiments are
+  supplied separately. Interpolation no longer bridges missing values or
+  silently sorts clock resets.
+
+- [`alignToRate()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignToRate.md)
+  evaluates linear and natural spline interpolation at the target
+  sampling times. It no longer stretches the last input sample to the
+  end of the output grid. Linear interpolation preserves missing
+  intervals. Irregular measured timestamps are rejected before a rate
+  change.
+
+- Linear downsampling now applies the same anti-aliasing step whether or
+  not PhysioPreprocess is installed. Rate changes resample the first
+  assay, warn when dropping other assays and record the operation in the
+  provenance log.
+
+## PhysioCrossModal 0.8.4
+
+### Documentation
+
+- [`?PhysioCrossModal`](https://x-biosignal.github.io/PhysioCrossModal/reference/PhysioCrossModal-package.md)
+  now answers: a package help page gives one paragraph on what the
+  package is for, the main entry points grouped by task, and where to go
+  next.
+- Runnable `@examples` added or corrected across 1 help pages. Each runs
+  offline in seconds, writes nothing outside
+  [`tempdir()`](https://rdrr.io/r/base/tempfile.html), and is executed
+  by `R CMD check`; anything needing a device, a download or an optional
+  backend is fenced with the reason stated.
+- The README’s quick start runs as written: it attaches the package,
+  builds its own inputs, and uses only hard dependencies.
+
+## PhysioCrossModal 0.8.3
+
+- `.reject_gap_in_window()` no longer carries its own gap detection. It
+  calls
+  [`PhysioExperiment::detectGaps()`](https://rdrr.io/pkg/PhysioExperiment/man/detectGaps.html),
+  the same function
+  [`streamCoverage()`](https://rdrr.io/pkg/PhysioExperiment/man/streamCoverage.html)
+  judges trial completeness with. Sharing the 1.5x factor was not enough
+  to make the two agree: this guard detected on the whole series and
+  then asked which gaps met the window, while the foundation selected
+  the window’s samples first and differenced those, which loses a gap
+  straddling an edge. For a stream with a 0.2 s hole at 10 Hz, a window
+  of \[0.25, 0.45\] was refused here and reported as fully covered
+  there. One implementation, one answer. Requires PhysioExperiment \>=
+  2.1.3.
+
+## PhysioCrossModal 0.8.2
+
+- **The pinned Tensorpac fixture now ships with the tests.**
+  `inst/validation` is stripped from the published package by design, so
+  0.8.1 shipped this test without the data it reads and `R CMD check`
+  failed on **seven** builds – Linux release and devel, Windows release,
+  devel and oldrel, and macOS release and oldrel. The source package and
+  the Wasm build succeeded, which is why 0.8.1 reached the distribution
+  index with `check: ERROR` recorded against its binaries.
+
+  The fixture moved to `tests/testthat/fixtures/` (21 kB: input values,
+  expected values, checksums, provenance). It contains no Tensorpac code
+  and runs no Python – the test compares this package’s computation
+  against pinned reference numbers – so agreement with the external
+  reference is now verified in the published package rather than only in
+  the development tree. The generator that produced the numbers stays
+  unpublished in `inst/validation`, and `SHA256SUMS` is scoped to the
+  files that ship, with the generator’s identity still pinned by
+  `Generator-SHA256` in the manifest.
+
+## PhysioCrossModal 0.8.1
+
+### Real sample times are consulted, and the cache is keyed on them
+
+- **An equal start offset is no longer treated as an equal time
+  correspondence.** `.extract_signal_pair()` only reached for real
+  sample times when the offsets differed, so two modalities that began
+  together but diverged afterwards – a gap, a drifting clock – were
+  still paired element for element. With a one-second hole in one
+  stream, t = 3.57 s was compared against t = 2.57 s. The historical
+  path is now taken only when both streams are on a reconstructed
+  regular grid from a common start, which is the case whose existing
+  numbers must not move.
+
+- **Interpolating across a gap is refused rather than smoothed over.** A
+  step between measured sample times larger than 1.5x the nominal period
+  is treated as a gap; a gap inside the requested window is an error
+  naming the gap and how many samples it spans. 1.5 is an adopted
+  criterion that separates acquisition jitter from a dropped sample – it
+  is not a proof of absence under every condition, and the boundaries
+  are documented at `.reject_gap_in_window()`. A gap outside the window
+  is no obstacle.
+
+- **The coupling cache is keyed on the measured times.** The fingerprint
+  covered signal values, rate, `t0` and offset but not the times that
+  decide which moments are compared, so changing only the times returned
+  a stale result – differing by as much as 0.91 in coherence. Changing
+  them now misses the cache and recomputes; identical input still hits
+  it.
+
+- [`coherence()`](https://x-biosignal.github.io/PhysioCrossModal/reference/coherence.md)
+  reports the alignment its estimate rests on under `$input`, and the
+  fast-path flag is named `regular_common_start` rather than the earlier
+  `identical_grids`, which overclaimed: at 100 Hz beside 200 Hz the time
+  vectors are not identical.
+
+## PhysioCrossModal 0.8.0
+
+### Breaking: the container is the ecosystem’s, not this package’s
+
+- This package no longer defines its own `MultiPhysioExperiment`. The
+  one multimodal container lives in `PhysioExperiment` and is
+  re-exported here, so the constructor and every accessor
+  ([`experiments()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`modalities()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`samplingRates()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`nModalities()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  [`alignment()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+  `alignment<-`) keep their names and return types. Two S4 classes used
+  to share this name, and whichever package loaded second silently
+  redefined the other.
+
+- **Coupling between modalities that did not start together is now
+  computed on their overlap.** `.extract_signal_pair()` matched sampling
+  rates but then compared the two arrays head to head, ignoring the
+  start offsets the container records, so modalities recorded a second
+  apart were estimated over different time spans. Results on
+  simultaneously started data are unchanged; a test asserts this against
+  the raw assay columns. Modalities that do not overlap at all are now
+  an error naming both spans.
+
+- **The coupling cache is keyed on its inputs.**
+  [`couplingAnalysisCached()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysisCached.md)
+  keyed only on the method, modality names, channel indices and extra
+  arguments, so editing the signals or shifting the clock and re-running
+  returned the previous answer. The key now covers the signal values,
+  assay, rate, clock, channels, method, parameters and implementation
+  version. The cache is session-scoped rather than stored in the
+  container, so it is no longer carried inside saved objects; recompute
+  after loading.
+
+- An empty container is now allowed, `x[c(a, a), ]` selects a one-sample
+  window rather than erroring, and error messages speak of *streams*.
+
+### Unreleased notes (pre-0.7.1)
+
+- New
+  [`alignObservationBlocks()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignObservationBlocks.md)
+  validates explicit composite observation keys, aligns feature blocks,
+  and reports row mappings and any explicitly requested intersection
+  exclusions before positional fusion.
+
+## PhysioCrossModal 0.7.1
+
+- [`mutualInformation()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mutualInformation.md)
+  — mutual information (Shannon 1948) between two signals via the
+  histogram estimator (equal-width bins, in nats): the symmetric,
+  undirected, nonlinear measure of statistical dependence, the
+  information-theoretic complement of
+  [`transferEntropy()`](https://x-biosignal.github.io/PhysioCrossModal/reference/transferEntropy.md)
+  (directed). Reproduces `sklearn.metrics.mutual_info_score` bit-for-bit
+  on the same binning. The histogram estimator is positively biased, so
+  compare against a shuffled control.
+
 ## PhysioCrossModal 0.6.4
 
 - [`leidaTransitions()`](https://x-biosignal.github.io/PhysioCrossModal/reference/leidaTransitions.md)
@@ -98,11 +271,11 @@ etc.).
   different sampling rates, with temporal alignment metadata and a
   coupling-result cache:
   - Accessors
-    [`experiments()`](https://x-biosignal.github.io/PhysioCrossModal/reference/experiments.md),
-    [`modalities()`](https://x-biosignal.github.io/PhysioCrossModal/reference/modalities.md),
-    [`nModalities()`](https://x-biosignal.github.io/PhysioCrossModal/reference/nModalities.md),
-    [`samplingRates()`](https://x-biosignal.github.io/PhysioCrossModal/reference/samplingRates.md),
-    [`alignment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignment.md),
+    [`experiments()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+    [`modalities()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+    [`nModalities()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+    [`samplingRates()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
+    [`alignment()`](https://rdrr.io/pkg/PhysioExperiment/man/multiphysio-legacy-accessors.html),
     and
     [`couplingResults()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingResults.md)
     (with replacement forms) plus `[[`, `length`, `names`, and a `show`

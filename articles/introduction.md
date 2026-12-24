@@ -48,9 +48,7 @@ rectification) before CMC analysis.
 ``` r
 
 library(PhysioCrossModal)
-#> Loading required package: PhysioCore
-#> Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
-#> 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
+#> Loading required package: PhysioExperiment
 
 set.seed(42)
 
@@ -120,10 +118,10 @@ both natively.
 mpe <- MultiPhysioExperiment(EEG = pe_eeg, EMG = pe_emg)
 mpe
 #> class: MultiPhysioExperiment
-#> modalities(2): EEG, EMG
-#> samplingRates: EEG=500Hz, EMG=1000Hz
-#>   EEG: 5000 timepoints x 4 channels
-#>   EMG: 10000 timepoints x 2 channels
+#> streams(2): EEG, EMG
+#> clock: t0=0 reference_rate=1000 Hz  [offsets assumed, not measured]
+#>   EEG: 5000 x 4 @ 500 Hz (offset 0 s)
+#>   EMG: 10000 x 2 @ 1000 Hz (offset 0 s)
 ```
 
 You can query the container:
@@ -162,12 +160,25 @@ coh_result <- coherence(
 )
 
 str(coh_result)
-#> List of 5
+#> List of 6
 #>  $ coherence       : num [1:129] 0.02535 0.01142 0.00946 0.00515 0.11206 ...
 #>  $ type            : chr "magnitude"
 #>  $ frequencies     : num [1:129] 0 1.95 3.91 5.86 7.81 ...
 #>  $ confidence_limit: num 0.0778
 #>  $ n_segments      : int 38
+#>  $ input           :List of 12
+#>   ..$ modality_x        : chr "EEG"
+#>   ..$ modality_y        : chr "EMG"
+#>   ..$ channels_x        : int 1
+#>   ..$ channels_y        : int 1
+#>   ..$ offsets           : num [1:2] 0 0
+#>   ..$ simultaneous_start: logi TRUE
+#>   ..$ time_span         : NULL
+#>   ..$ output_rate       : num 500
+#>   ..$ resampled         : logi TRUE
+#>   ..$ conversion        : chr "linear interpolation onto the x rate, low-pass filtered first when downsampling"
+#>   ..$ n_samples         : int 5000
+#>   ..$ implementation    : chr "0.8.5"
 
 # Find the peak coherence near 20 Hz
 peak_idx <- which.max(coh_result$coherence)

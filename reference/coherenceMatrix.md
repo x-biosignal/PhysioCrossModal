@@ -103,6 +103,6 @@ pe2 <- PhysioExperiment(
 result <- coherenceMatrix(pe1, pe2, nperseg = 64L)
 result$matrix
 #>           y_ch1     y_ch2
-#> x_ch1 0.3469981 0.4737342
-#> x_ch2 0.3909215 0.3081293
+#> x_ch1 0.2496675 0.4263900
+#> x_ch2 0.3816660 0.3762767
 ```

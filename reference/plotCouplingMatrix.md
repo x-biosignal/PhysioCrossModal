@@ -11,7 +11,7 @@ plotCouplingMatrix(
   mat,
   title = "Coupling Matrix",
   low_colour = "white",
-  high_colour = PhysioCore::physioPalette(2, "sequential")[1],
+  high_colour = PhysioExperiment::physioPalette(2, "sequential")[1],
   ...
 )
 ```
@@ -35,7 +35,7 @@ plotCouplingMatrix(
 
   Character colour for the high end of the scale (default: the dark end
   of the colorblind-safe sequential palette,
-  `PhysioCore::physioPalette(2, "sequential")[1]`).
+  `PhysioExperiment::physioPalette(2, "sequential")[1]`).
 
 - ...:
 

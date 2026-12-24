@@ -40,7 +40,7 @@ couplingAnalysis(
 - mpe:
 
   A
-  [`MultiPhysioExperiment`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md)
+  [`MultiPhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html)
   object. When supplied, `x` and `y` are ignored and signals are
   extracted from `mpe` using `modality_x` / `modality_y`.
 

@@ -76,7 +76,7 @@ physiological tremor, single motor unit discharges and electromyograms.
 
 [`make_coupled_signals()`](https://x-biosignal.github.io/PhysioCrossModal/reference/make_coupled_signals.md),
 [`make_directed_signals()`](https://x-biosignal.github.io/PhysioCrossModal/reference/make_directed_signals.md),
-[`MultiPhysioExperiment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md),
+[`MultiPhysioExperiment()`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html),
 [`coherenceMatrix()`](https://x-biosignal.github.io/PhysioCrossModal/reference/coherenceMatrix.md)
 
 ## Examples

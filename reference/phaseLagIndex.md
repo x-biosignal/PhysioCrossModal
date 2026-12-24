@@ -72,7 +72,9 @@ A named list with components:
 \text{sign}(\sin(\phi_x(t) - \phi_y(t)))\right\|\$\$
 
 A PLI of 0 indicates either no coupling or symmetric (zero-lag)
-coupling. A PLI of 1 indicates perfect non-zero-lag phase locking.
+coupling. A PLI of 1 indicates perfect non-zero-lag phase locking. For
+inputs proportional to machine precision the index is zero. The returned
+phase differences retain the filtered phase estimates.
 
 ## References
 

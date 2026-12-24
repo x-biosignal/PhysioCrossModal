@@ -1,10 +1,8 @@
 # Resample a PhysioExperiment to a target sampling rate
 
-Resamples all assays in a `PhysioExperiment` object so that the
-resulting data correspond to the specified target sampling rate. If the
-PhysioPreprocess package is available and `method = "linear"`, its
-`resample()` function is used; otherwise an internal interpolation is
-applied.
+Resamples the first assay on a regular grid. A rate change drops
+additional assays with a warning. Matching rates return the original
+object unchanged.
 
 ## Usage
 
@@ -32,11 +30,28 @@ alignToRate(x, target_rate, method = c("linear", "spline", "fft"))
 A new `PhysioExperiment` with resampled data and updated `samplingRate`.
 The assay name is preserved from the original.
 
+## Details
+
+Linear and natural spline interpolation use zero-based sample times
+`j / rate` with `round(n * target_rate / samplingRate(x))` output
+samples. Beyond the last observation they hold the last value. Linear
+interpolation preserves missing samples and never bridges them. Spline
+and FFT resampling require complete data. FFT resampling assumes a
+periodic record and preserves its period, so a rounded output length can
+introduce a fractional-sample timing difference. Regular measured clocks
+keep their origin. Irregular measured clocks require explicit alignment
+first.
+
+Downsampling filters each uninterrupted channel segment at 90 percent of
+the target Nyquist frequency before resampling. Installing
+PhysioPreprocess no longer bypasses this anti-aliasing step for linear
+interpolation.
+
 ## See also
 
 [`alignSignals()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignSignals.md),
 [`mergePhysio()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mergePhysio.md),
-[`MultiPhysioExperiment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md)
+[`MultiPhysioExperiment()`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html)
 
 ## Examples
 

@@ -99,6 +99,6 @@ pe2 <- PhysioExperiment(
 result <- couplingMatrix(pe1, pe2, method = "coherence", nperseg = 64L)
 result$matrix
 #>           y_ch1     y_ch2
-#> x_ch1 0.2266249 0.3193599
-#> x_ch2 0.2407800 0.2505534
+#> x_ch1 0.3942174 0.3150727
+#> x_ch2 0.2096407 0.2356214
 ```

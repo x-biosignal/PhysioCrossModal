@@ -33,12 +33,15 @@ A single `PhysioExperiment` with the columns of both inputs.
 
 Both objects must have the same number of time points (rows) and the
 same sampling rate. Only the first assay of each object is merged.
+Measured times must be finite, strictly increasing and agree sample by
+sample. The common measured clock is preserved in the result. An input
+without timestamps is assumed to start at zero on its nominal grid.
 
 ## See also
 
 [`alignToRate()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignToRate.md),
 [`alignSignals()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignSignals.md),
-[`MultiPhysioExperiment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md)
+[`MultiPhysioExperiment()`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html)
 
 ## Examples
 

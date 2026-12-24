@@ -2,19 +2,20 @@
 
 ## All functions
 
-- [`MultiPhysioExperiment-class`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment-class.md)
-  : MultiPhysioExperiment class definition
-- [`MultiPhysioExperiment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md)
-  : Construct a MultiPhysioExperiment object
+- [`MultiPhysioExperiment-crossmodal-methods`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment-crossmodal-methods.md)
+  : Methods on the multimodal container
+- [`MultiPhysioExperiment-crossmodal`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment-crossmodal.md)
+  : The multimodal container
+- [`alignObservationBlocks()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignObservationBlocks.md)
+  : Align feature blocks using explicit observation keys
 - [`alignSignals()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignSignals.md)
   : Align multiple PhysioExperiment objects to a common sampling rate
 - [`alignToRate()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignToRate.md)
   : Resample a PhysioExperiment to a target sampling rate
-- [`alignment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignment.md)
-  [`` `alignment<-`() ``](https://x-biosignal.github.io/PhysioCrossModal/reference/alignment.md)
-  : Get or set temporal alignment metadata
 - [`bootstrapCI()`](https://x-biosignal.github.io/PhysioCrossModal/reference/bootstrapCI.md)
   : Bootstrap confidence interval for coupling
+- [`cca()`](https://x-biosignal.github.io/PhysioCrossModal/reference/cca.md)
+  : Canonical correlation analysis between two modalities
 - [`ciPLV()`](https://x-biosignal.github.io/PhysioCrossModal/reference/ciPLV.md)
   : Corrected imaginary phase-locking value (ciPLV)
 - [`coherence()`](https://x-biosignal.github.io/PhysioCrossModal/reference/coherence.md)
@@ -23,6 +24,8 @@
   : Coherence matrix across channel pairs
 - [`comodulogram()`](https://x-biosignal.github.io/PhysioCrossModal/reference/comodulogram.md)
   : Comodulogram (phase-frequency by amplitude-frequency PAC)
+- [`coupledNMF()`](https://x-biosignal.github.io/PhysioCrossModal/reference/coupledNMF.md)
+  : Coupled non-negative matrix factorization across two modalities
 - [`couplingAnalysis()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysis.md)
   : Unified interface for cross-modal coupling analysis
 - [`couplingAnalysisCached()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysisCached.md)
@@ -31,7 +34,9 @@
   : Generic coupling matrix across channel pairs
 - [`couplingResults()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingResults.md)
   [`` `couplingResults<-`() ``](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingResults.md)
-  : Cached coupling results on a MultiPhysioExperiment
+  : Cached coupling results for a container
+- [`crossBlockFactor()`](https://x-biosignal.github.io/PhysioCrossModal/reference/crossBlockFactor.md)
+  : Cross-block common-factor model
 - [`crossCorrelation()`](https://x-biosignal.github.io/PhysioCrossModal/reference/crossCorrelation.md)
   : Cross-correlation between two signals
 - [`crossSpectrum()`](https://x-biosignal.github.io/PhysioCrossModal/reference/crossSpectrum.md)
@@ -40,21 +45,22 @@
   : Cross-wavelet transform (XWT) with red-noise significance
 - [`directedTransferFunction()`](https://x-biosignal.github.io/PhysioCrossModal/reference/directedTransferFunction.md)
   : Directed Transfer Function for multichannel / multimodal signals
+- [`distanceCorrelation()`](https://x-biosignal.github.io/PhysioCrossModal/reference/distanceCorrelation.md)
+  : Distance correlation between two modality blocks
 - [`elasticAlign()`](https://x-biosignal.github.io/PhysioCrossModal/reference/elasticAlign.md)
   : Elastic (SRVF) alignment of two curves
-- [`experiments()`](https://x-biosignal.github.io/PhysioCrossModal/reference/experiments.md)
-  [`` `experiments<-`() ``](https://x-biosignal.github.io/PhysioCrossModal/reference/experiments.md)
-  : Get or set the experiments list
+- [`fuseBlocks()`](https://x-biosignal.github.io/PhysioCrossModal/reference/fuseBlocks.md)
+  : Feature-level fusion of modality blocks
 - [`grangerCausality()`](https://x-biosignal.github.io/PhysioCrossModal/reference/grangerCausality.md)
   : Granger Causality Between Two Signals
+- [`jive()`](https://x-biosignal.github.io/PhysioCrossModal/reference/jive.md)
+  : JIVE: Joint and Individual Variation Explained
 - [`laggedCoherence()`](https://x-biosignal.github.io/PhysioCrossModal/reference/laggedCoherence.md)
   : Lagged coherence between two signals
 - [`leidaStates()`](https://x-biosignal.github.io/PhysioCrossModal/reference/leidaStates.md)
   : LEiDA dynamic functional-connectivity states
 - [`leidaTransitions()`](https://x-biosignal.github.io/PhysioCrossModal/reference/leidaTransitions.md)
   : LEiDA state-transition metrics
-- [`length(`*`<MultiPhysioExperiment>`*`)`](https://x-biosignal.github.io/PhysioCrossModal/reference/length-MultiPhysioExperiment-method.md)
-  : Additional methods for MultiPhysioExperiment
 - [`lodoGeneralization()`](https://x-biosignal.github.io/PhysioCrossModal/reference/lodoGeneralization.md)
   : Leave-one-site-out generalization benchmark
 - [`make_coupled_signals()`](https://x-biosignal.github.io/PhysioCrossModal/reference/make_coupled_signals.md)
@@ -65,16 +71,16 @@
   : Generate simulated EEG-EMG PhysioExperiment pair
 - [`mergePhysio()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mergePhysio.md)
   : Merge two PhysioExperiment objects by combining channels
-- [`modalities()`](https://x-biosignal.github.io/PhysioCrossModal/reference/modalities.md)
-  : Get modality names
 - [`modulationIndex()`](https://x-biosignal.github.io/PhysioCrossModal/reference/modulationIndex.md)
   : Modulation-index comodulogram with surrogate inference
+- [`multimodalGaitIndex()`](https://x-biosignal.github.io/PhysioCrossModal/reference/multimodalGaitIndex.md)
+  : Composite multi-modal gait deviation index
+- [`multipleFactorAnalysis()`](https://x-biosignal.github.io/PhysioCrossModal/reference/multipleFactorAnalysis.md)
+  : Multiple Factor Analysis (multi-block PCA)
 - [`multitaperCoherence()`](https://x-biosignal.github.io/PhysioCrossModal/reference/multitaperCoherence.md)
   : Multitaper coherence
-- [`nModalities()`](https://x-biosignal.github.io/PhysioCrossModal/reference/nModalities.md)
-  : Get number of modalities
-- [`names(`*`<MultiPhysioExperiment>`*`)`](https://x-biosignal.github.io/PhysioCrossModal/reference/names-MultiPhysioExperiment-method.md)
-  : Names of a MultiPhysioExperiment
+- [`mutualInformation()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mutualInformation.md)
+  : Mutual Information (histogram estimator)
 - [`orthogonalizedAEC()`](https://x-biosignal.github.io/PhysioCrossModal/reference/orthogonalizedAEC.md)
   : Orthogonalised amplitude-envelope correlation (leakage-corrected)
 - [`pairwisePhaseConsistency()`](https://x-biosignal.github.io/PhysioCrossModal/reference/pairwisePhaseConsistency.md)
@@ -99,18 +105,16 @@
   : Plot time-varying coupling from sliding-window analysis
 - [`plotWaveletCoherence()`](https://x-biosignal.github.io/PhysioCrossModal/reference/plotWaveletCoherence.md)
   : Plot wavelet coherence time-frequency map
-- [`samplingRates()`](https://x-biosignal.github.io/PhysioCrossModal/reference/samplingRates.md)
-  : Get sampling rates for all modalities
-- [`show(`*`<MultiPhysioExperiment>`*`)`](https://x-biosignal.github.io/PhysioCrossModal/reference/show-MultiPhysioExperiment-method.md)
-  : Show method for MultiPhysioExperiment
+- [`plsBlocks()`](https://x-biosignal.github.io/PhysioCrossModal/reference/plsBlocks.md)
+  : Two-block partial least squares (PLS-SVD)
+- [`representationalSimilarity()`](https://x-biosignal.github.io/PhysioCrossModal/reference/representationalSimilarity.md)
+  : Representational similarity across modalities (RSA)
+- [`rvCoefficient()`](https://x-biosignal.github.io/PhysioCrossModal/reference/rvCoefficient.md)
+  : RV coefficient between two modality blocks
 - [`slidingCrossCorrelation()`](https://x-biosignal.github.io/PhysioCrossModal/reference/slidingCrossCorrelation.md)
   : Sliding-window cross-correlation
 - [`srvfMean()`](https://x-biosignal.github.io/PhysioCrossModal/reference/srvfMean.md)
   : Elastic (Karcher) mean of a set of curves
-- [`` `[`( ``*`<MultiPhysioExperiment>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://x-biosignal.github.io/PhysioCrossModal/reference/sub-MultiPhysioExperiment-ANY-ANY-ANY-method.md)
-  : Subset a MultiPhysioExperiment by time range and/or modality
-- [`` `[[`( ``*`<MultiPhysioExperiment>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://x-biosignal.github.io/PhysioCrossModal/reference/sub-sub-MultiPhysioExperiment-ANY-ANY-method.md)
-  : Extract a single modality from a MultiPhysioExperiment
 - [`surrogateMatrixTest()`](https://x-biosignal.github.io/PhysioCrossModal/reference/surrogateMatrixTest.md)
   : Surrogate-based significance test for coupling matrices
 - [`surrogateTest()`](https://x-biosignal.github.io/PhysioCrossModal/reference/surrogateTest.md)

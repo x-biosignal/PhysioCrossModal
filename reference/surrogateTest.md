@@ -135,5 +135,5 @@ y <- 0.8 * sin(2 * pi * 10 * t) + 0.3 * rnorm(length(t))
 result <- surrogateTest(x, y, sr = sr, method = "coherence",
                         n_surrogates = 19, nperseg = 128L)
 result$p_value
-#> [1] 0.2
+#> [1] 0.25
 ```

@@ -2,7 +2,7 @@
 
 Takes two or more named `PhysioExperiment` objects and resamples them so
 they all share a single sampling rate, then wraps the result in a
-[`MultiPhysioExperiment`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md).
+[`MultiPhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html).
 
 ## Usage
 
@@ -32,7 +32,7 @@ alignSignals(
 ## Value
 
 A
-[`MultiPhysioExperiment`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md)
+[`MultiPhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html)
 containing the (possibly resampled) input objects.
 
 ## Details
@@ -70,7 +70,7 @@ requested, is still applied).
 
 [`alignToRate()`](https://x-biosignal.github.io/PhysioCrossModal/reference/alignToRate.md),
 [`mergePhysio()`](https://x-biosignal.github.io/PhysioCrossModal/reference/mergePhysio.md),
-[`MultiPhysioExperiment()`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md),
+[`MultiPhysioExperiment()`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html),
 [`couplingAnalysis()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysis.md)
 
 ## Examples

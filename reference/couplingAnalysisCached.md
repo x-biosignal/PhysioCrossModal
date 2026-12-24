@@ -4,7 +4,7 @@ Wraps
 [`couplingAnalysis()`](https://x-biosignal.github.io/PhysioCrossModal/reference/couplingAnalysis.md)
 with a per-object memoisation cache held in the `couplingResults` slot
 of a
-[`MultiPhysioExperiment`](https://x-biosignal.github.io/PhysioCrossModal/reference/MultiPhysioExperiment.md).
+[`MultiPhysioExperiment`](https://rdrr.io/pkg/PhysioExperiment/man/MultiPhysioExperiment.html).
 Results are keyed by a
 [`digest`](https://eddelbuettel.github.io/digest/man/digest.html) of the
 analysis arguments (method, modalities, channels, and any extra
